@@ -244,7 +244,7 @@ function extractArchive(archivePath, destDir, ext) {
     return;
   }
 
-  const psCmd = `Expand-Archive -LiteralPath '${archivePath.replace(/'/g, "''")}' -DestinationPath '${destDir.replace(/'/g, "''")}' -Force`;
+  const psCmd = `$ErrorActionPreference = 'Stop'; Add-Type -AssemblyName System.IO.Compression.FileSystem; [System.IO.Compression.ZipFile]::ExtractToDirectory('${archivePath.replace(/'/g, "''")}', '${destDir.replace(/'/g, "''")}')`;
   const res = spawnSync("powershell", ["-NoProfile", "-Command", psCmd], {
     stdio: "pipe",
     encoding: "utf8",
